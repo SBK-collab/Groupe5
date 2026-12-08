@@ -1,0 +1,6 @@
+export const APropos = () => {
+  return (
+    <>
+    </>
+  )
+}

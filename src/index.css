@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+nav a {
+  @apply bg-blue-800 ml-2 mr-2 rounded-xl pt-2 pb-2 pl-4 pr-4;
+}
+
+/* Style appliqué automatiquement par React Router quand le lien est actif */
+nav a.active {
+  @apply bg-blue-400 ml-2 mr-2 rounded-xl;
+}
