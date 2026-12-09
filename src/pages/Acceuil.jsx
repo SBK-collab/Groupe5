@@ -1,6 +1,108 @@
-export const Acceuil = () => {
+import { useEffect, useState } from "react";
+import Bouton from "../button";
+
+function Accueil() {
+
+  // Stocker les dépenses
+  const [depenses, setDepenses] = useState([]);
+  const [detailsDepense, setDetailsDepense] = useState(null);
+
+  //  Gérer le chargement du stockage
+  const [chargement, setChargement] = useState(true);
+  // 3. Gérer les erreurs
+  const [erreur, setErreur] = useState("");
+
+  function afficherDetails(id) {
+    if (detailsDepense === id) {
+      setDetailsDepense(null);
+    } else {
+      setDetailsDepense(id);
+    }
+  }
+
+
+  // 4. Récupérer les données depuis db.json
+  useEffect(() => {
+    fetch("http://localhost:3000/depenses")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Impossible de récupérer les dépenses");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setDepenses(data);
+        setChargement(false);
+      })
+      .catch((error) => {
+        setErreur(error.message);
+        setChargement(false);
+      });
+  }, []);
+
+  // 5. Calculer le total
+  const total = depenses.reduce(
+    (somme, depense) => somme + depense.montant,
+    0
+  );
+
+  // 6. Afficher le chargement
+  if (chargement) {
+    return <p className="text-center text-blue-700 mt-10">Chargement des dépenses...</p>;
+  }
+
+  // 7. Afficher les erreurs
+  if (erreur) {
+    return <p>Erreur : {erreur}</p>;
+  }
+
+  // 8. Afficher la page
   return (
-    <>
-    </>
-  )
+    <div className="accueil">
+
+      <h1 className="text-center text-blue-700 font-bold text-3xl mb-2">Mes dépenses</h1>
+      <p>Gérez facilement vos dépenses personnelles.</p>
+
+      <div className="flex flex-col items-center justify-center bg-blue-600 text-white rounded-2xl p-4 mb-3 gap-3 ">
+        <h2 className="text-lg">Total des dépenses</h2>
+        <h3 className="text-4xl font-bold mt-2">
+          {total.toLocaleString("fr-FR")} FC
+        </h3>
+      </div>
+
+      <h2 className="text-xl font-bold text-gray-800 mb-4">Liste de mes dépenses :</h2>
+
+      <div className="liste-depenses">
+
+        {depenses.map((depense) => (
+          <div
+            key={depense.id}
+            className="bg-white border border-gray-200 rounded-xl p-4 mb-3 shadow-sm">
+
+            <h3 onClick={() => afficherDetails(depense.id)}
+              className="cursor-pointer font-semibold text-gray-800 hover:text-blue-600">{depense.libelle}</h3>
+            {detailsDepense === depense.id && (
+              <div className="bg-gray-50 rounded-lg p-4 mt-3">
+                <p className="text-blue-600 font-bold">Montant : {depense.montant.toLocaleString("fr-FR")} FC</p>
+                <p className="text-gray-600">Date : {depense.date}</p>
+                <p className="text-gray-600">Description : {depense.description}</p>
+              </div>
+            )}
+
+          </div>
+
+
+        ))}
+        <div className="flex justify-center">
+          <button className="bg-blue-600 text-white px-4 py-2 rounded-lg">
+            + Ajouter une dépense
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  );
 }
+
+export default Accueil;
