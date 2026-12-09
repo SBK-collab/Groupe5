@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Bouton from "../button";
+import { useNavigate } from "react-router";
 import {
   ShoppingCart,
   Car,
@@ -9,10 +9,48 @@ import {
   Pill,
   Smartphone,
   Wallet,
+  Receipt,
+  Ellipsis,
   ChevronDown, ChevronUp
 } from "lucide-react";
+import { Button } from "../component/Button";
+
+  export function choisirIcone(libelle) {
+    switch (libelle) {
+      case "courses":
+        return <ShoppingCart />;
+
+      case "transport":
+        return <Car />;
+
+      case "factures internet":
+        return <Wifi />;
+
+      case "fournitures scolaires":
+        return <BookOpen />;
+
+      case "électricité":
+        return <Zap />;
+
+      case "pharmatie":
+        return <Pill />;
+
+      case "recharge téléphonique":
+        return <Smartphone />;
+      
+      case "factures":
+        return <Receipt />;
+
+      case "étiquette":
+        return <Ellipsis />;
+
+      default:
+        return <Wallet />;
+    }
+  }
 
 function Accueil() {
+  const navigate = useNavigate()
 
   // Stocker les dépenses
   const [depenses, setDepenses] = useState([]);
@@ -30,33 +68,7 @@ function Accueil() {
       setDetailsDepense(id);
     }
   }
-  function choisirIcone(libelle) {
-    switch (libelle) {
-      case "Achat des courses":
-        return <ShoppingCart />;
 
-      case "Transport":
-        return <Car />;
-
-      case "Facture Internet":
-        return <Wifi />;
-
-      case "Fournitures scolaires":
-        return <BookOpen />;
-
-      case "Électricité":
-        return <Zap />;
-
-      case "Pharmacie":
-        return <Pill />;
-
-      case "Recharge téléphonique":
-        return <Smartphone />;
-
-      default:
-        return <Wallet />;
-    }
-  }
 
   // 4. Récupérer les données depuis db.json
   useEffect(() => {
@@ -79,7 +91,7 @@ function Accueil() {
 
   // 5. Calculer le total
   const total = depenses.reduce(
-    (somme, depense) => somme + depense.montant,
+    (somme, depense) => somme + Number(depense.montant),
     0
   );
 
@@ -123,7 +135,7 @@ function Accueil() {
             >
               <span className="flex items-center gap-3">
                 <span className="text-blue-600 bg-blue-50 p-2 rounded-lg">
-                  {choisirIcone(depense.libelle)}
+                  {choisirIcone(depense.etiquette)}
                 </span>
 
                 {depense.libelle}
@@ -146,10 +158,8 @@ function Accueil() {
 
 
         ))}
-        <div className="flex justify-center">
-          <button className="bg-blue-600 text-white px-4 py-2 rounded-lg">
-            + Ajouter une dépense
-          </button>
+        <div className="flex justify-center font-medium mt-8" onClick={() => navigate('ajouter')}>
+          <Button valueText="+ Ajouter une dépense" />
         </div>
 
       </div>

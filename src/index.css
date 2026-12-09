@@ -4,7 +4,17 @@ nav a {
   @apply bg-blue-800 ml-2 mr-2 rounded-xl pt-2 pb-2 pl-4 pr-4;
 }
 
-/* Style appliqué automatiquement par React Router quand le lien est actif */
 nav a.active {
   @apply bg-blue-400 ml-2 mr-2 rounded-xl;
+}
+
+.contenu { padding: 50px; }
+
+.form { box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.308); }
+
+.champ { display: grid; gap: 0.3rem; }
+.champ label { font-weight: 600; }
+.r {
+  border: 1px solid rgb(182, 182, 182); border-radius: auto; padding: auto 8px; 
+  @apply rounded-xl pl-5 pr-5 h-10
 }

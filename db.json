@@ -1,53 +1,77 @@
 {
-    "depenses": [
-        {
-            "id": "1",
-            "libelle": "Achat des courses",
-            "montant": 45000,
-            "date": "2026-12-01",
-            "description": "Achats alimentaires au supermarché"
-        },
-        {
-            "id": "2",
-            "libelle": "Transport",
-            "montant": 15000,
-            "date": "2026-12-02",
-            "description": "Déplacements en taxi"
-        },
-        {
-            "id": "3",
-            "libelle": "Facture Internet",
-            "montant": 35000,
-            "date": "2026-12-03",
-            "description": "Paiement de la connexion Internet"
-        },
-        {
-            "id": "4",
-            "libelle": "Fournitures scolaires",
-            "montant": 30000,
-            "date": "2026-12-04",
-            "description": "Achat de cahiers et de stylos"
-        },
-        {
-            "id": "5",
-            "libelle": "Électricité",
-            "montant": 25000,
-            "date": "2026-12-05",
-            "description": "Paiement de la facture SNEL"
-        },
-        {
-            "id": "6",
-            "libelle": "Pharmacie",
-            "montant": 12000,
-            "date": "2026-12-06",
-            "description": "Achat de produits pharmaceutiques"
-        },
-        {
-            "id": "7",
-            "libelle": "Recharge téléphonique",
-            "montant": 5000,
-            "date": "2026-12-07",
-            "description": "Recharge de crédit téléphonique"
-        }
-    ]
+  "depenses": [
+    {
+      "id": "1",
+      "libelle": "Achat des courses",
+      "montant": 45000,
+      "date": "2026-12-01",
+      "description": "Achats alimentaires au supermarché",
+      "etiquette": "courses"
+    },
+    {
+      "id": "2",
+      "libelle": "Transport",
+      "montant": 15000,
+      "date": "2026-12-02",
+      "description": "Déplacements en taxi",
+      "etiquette": "transport"
+    },
+    {
+      "id": "3",
+      "libelle": "Facture Internet",
+      "montant": 35000,
+      "date": "2026-12-03",
+      "description": "Paiement de la connexion Internet",
+      "etiquette": "factures internet"
+    },
+    {
+      "id": "4",
+      "libelle": "Fournitures scolaires",
+      "montant": 30000,
+      "date": "2026-12-04",
+      "description": "Achat de cahiers et de stylos",
+      "etiquette": "fournitures scolaires"
+    },
+    {
+      "id": "5",
+      "libelle": "Électricité",
+      "montant": 25000,
+      "date": "2026-12-05",
+      "description": "Paiement de la facture SNEL",
+      "etiquette": "électricité"
+    },
+    {
+      "id": "6",
+      "libelle": "Pharmacie",
+      "montant": 12000,
+      "date": "2026-12-06",
+      "description": "Achat de produits pharmaceutiques",
+      "etiquette": "pharmacie"
+    },
+    {
+      "id": "7",
+      "libelle": "Recharge téléphonique",
+      "montant": 5000,
+      "date": "2026-12-07",
+      "description": "Recharge de crédit téléphonique",
+      "etiquette": "recharge téléphonique"
+    },
+    {
+      "libelle": "Nouvelle dépense",
+      "montant": "1300",
+      "date": "2026-12-09",
+      "description": "Test",
+      "etiquette": "étiquette",
+      "id": "3NuVdmXfP_Q"
+    },
+    {
+      "libelle": "Factures courant & eau",
+      "montant": "18150",
+      "date": "2026-12-09",
+      "description": "Facture régie des eaux et SNEL",
+      "etiquette": "factures",
+      "id": "do4XHXI4bRk"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
