@@ -9,7 +9,7 @@ import {
   Pill,
   Smartphone,
   Wallet,
-  ChevronDown
+  ChevronDown, ChevronUp
 } from "lucide-react";
 
 function Accueil() {
@@ -114,14 +114,25 @@ function Accueil() {
         {depenses.map((depense) => (
           <div
             key={depense.id}
+
             className="bg-white border border-gray-200 rounded-xl p-4 mb-3 shadow-sm">
 
+
             <h3 onClick={() => afficherDetails(depense.id)}
-              className="flex items-center gap-3 cursor-pointer font-semibold">
-              <span className="text-blue-600 bg-blue-50 p-2 rounded-lg">
-                {choisirIcone(depense.libelle)}
+              className="flex justify-between items-center cursor-pointer font-semibold"
+            >
+              <span className="flex items-center gap-3">
+                <span className="text-blue-600 bg-blue-50 p-2 rounded-lg">
+                  {choisirIcone(depense.libelle)}
+                </span>
+
+                {depense.libelle}
               </span>
-              {depense.libelle}
+
+              {detailsDepense === depense.id ? (
+                <ChevronUp className="text-blue-600" />) : (
+                <ChevronDown className="text-blue-600" />
+              )}
             </h3>
             {detailsDepense === depense.id && (
               <div className="bg-gray-50 rounded-lg p-4 mt-3">
@@ -143,7 +154,7 @@ function Accueil() {
 
       </div>
 
-    </div>
+    </div >
   );
 }
 
