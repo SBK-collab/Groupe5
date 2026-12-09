@@ -1,5 +1,16 @@
 import { useEffect, useState } from "react";
 import Bouton from "../button";
+import {
+  ShoppingCart,
+  Car,
+  Wifi,
+  BookOpen,
+  Zap,
+  Pill,
+  Smartphone,
+  Wallet,
+  ChevronDown
+} from "lucide-react";
 
 function Accueil() {
 
@@ -19,7 +30,33 @@ function Accueil() {
       setDetailsDepense(id);
     }
   }
+  function choisirIcone(libelle) {
+    switch (libelle) {
+      case "Achat des courses":
+        return <ShoppingCart />;
 
+      case "Transport":
+        return <Car />;
+
+      case "Facture Internet":
+        return <Wifi />;
+
+      case "Fournitures scolaires":
+        return <BookOpen />;
+
+      case "Électricité":
+        return <Zap />;
+
+      case "Pharmacie":
+        return <Pill />;
+
+      case "Recharge téléphonique":
+        return <Smartphone />;
+
+      default:
+        return <Wallet />;
+    }
+  }
 
   // 4. Récupérer les données depuis db.json
   useEffect(() => {
@@ -80,7 +117,12 @@ function Accueil() {
             className="bg-white border border-gray-200 rounded-xl p-4 mb-3 shadow-sm">
 
             <h3 onClick={() => afficherDetails(depense.id)}
-              className="cursor-pointer font-semibold text-gray-800 hover:text-blue-600">{depense.libelle}</h3>
+              className="flex items-center gap-3 cursor-pointer font-semibold">
+              <span className="text-blue-600 bg-blue-50 p-2 rounded-lg">
+                {choisirIcone(depense.libelle)}
+              </span>
+              {depense.libelle}
+            </h3>
             {detailsDepense === depense.id && (
               <div className="bg-gray-50 rounded-lg p-4 mt-3">
                 <p className="text-blue-600 font-bold">Montant : {depense.montant.toLocaleString("fr-FR")} FC</p>
