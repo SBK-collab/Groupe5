@@ -3,7 +3,7 @@ import { Leyout } from './component/Leyout';
 import { Ajouter } from './pages/Ajouter';
 import { DetailsDepense } from './pages/DetailsDepense';
 import Acceuil from './pages/Acceuil';
-import { APropos } from './pages/APropos';
+import APropos from './pages/APropos';
 
 function App() {
   return (
