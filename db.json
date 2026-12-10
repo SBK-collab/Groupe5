@@ -71,6 +71,14 @@
       "description": "Facture régie des eaux et SNEL",
       "etiquette": "factures",
       "id": "do4XHXI4bRk"
+    },
+    {
+      "libelle": "Factures courant, eau & divers",
+      "montant": "21000",
+      "date": "2026-12-10",
+      "description": "Facture mensuel",
+      "etiquette": "étiquette",
+      "id": "ikONLshzkQo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

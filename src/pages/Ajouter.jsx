@@ -1,19 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import {
-  ShoppingCart,
-  Car,
-  Wifi,
-  BookOpen,
-  Zap,
-  Pill,
-  Smartphone,
-  Wallet,
-  Receipt,
-  Ellipsis,
-  ChevronDown, ChevronUp
-} from "lucide-react";
-import { choisirIcone } from "./Acceuil";
 import { envoi } from "../../api";
 import { Button } from "../component/Button";
 
@@ -72,7 +58,7 @@ export const Ajouter = () => {
     setStatuEnvoi("En cours")
 
     try {
-      const nouvelleDepense = envoi({
+      await envoi({
       libelle: valeurs.libelle,
       montant: valeurs.montant,
       date: valeurs.date,
@@ -81,8 +67,8 @@ export const Ajouter = () => {
       })
 
       navigate(`/`)
-    } catch (error) {
-      setEnvoi("Echec")
+    } catch {
+      setStatuEnvoi("Echec")
     }
   }
 
@@ -94,28 +80,28 @@ export const Ajouter = () => {
       <div>
         <span className="text-2xl"><b>Ajouter un dépense</b></span>
       </div>
-      <Champ nom="etiquettes" named="Libellé">
-        <select id="etiquettes" name="etiquette" value={valeurs.etiquette} onChange={charger} className={{r} + " r"} >
+      <Champ nom="etiquettes" named="Étiquette">
+        <select id="etiquettes" name="etiquette" value={valeurs.etiquette} onChange={charger} className={`${r} r`} >
           {etiquettes.map((etiquettes) =>(
             <option key={etiquettes}>{etiquettes}</option>
           ))}
         </select>
       </Champ>
       <Champ nom="libelle" named="Libellé">
-        <input required id="libelle" name="libelle" value={valeurs.libelle} onChange={charger} className={{r} + " r"} />
+        <input required id="libelle" name="libelle" value={valeurs.libelle} onChange={charger} className={`${r} r`} />
       </Champ>
       <Champ nom="montant" named="Montant (FC)" erreur={erreur.montant}>
-        <input required id="montant" name="montant" value={valeurs.montant} onChange={charger} className={{r} + " r"}/>
+        <input required id="montant" name="montant" value={valeurs.montant} onChange={charger} className={`${r} r`}/>
       </Champ>
       <Champ nom="date" named="Date">
-        <input required type="date" id="date" name="date" value={valeurs.date} onChange={charger} className={{r} + " r"}/>
+        <input required type="date" id="date" name="date" value={valeurs.date} onChange={charger} className={`${r} r`}/>
       </Champ>
       <Champ nom="description" named="Déscription">
-        <textarea id="description" name="description" value={valeurs.description} onChange={charger} className={{r} + " r"}></textarea>
+        <textarea id="description" name="description" value={valeurs.description} onChange={charger} className={`${r} r`}></textarea>
       </Champ>
       
       <div className="flex gap-8">
-        <Button valueText="Enregistrer" textCol="white font-medium" pVal="10" type="submit" disabled={envoi === "En cours"} />
+        <Button valueText="Enregistrer" textCol="white font-medium" pVal="10" type="submit" disabled={statuEnvoi === "En cours"} />
         <Button valueText="Annuler" col="bg-gray-300" textCol="black font-medium" pVal='10' type="button" onClick={() => navigate("/")} />
       </div>
     </form>

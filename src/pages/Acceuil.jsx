@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "../component/Button";
 
-  export function choisirIcone(libelle) {
+  function choisirIcone(libelle) {
     switch (libelle) {
       case "courses":
         return <ShoppingCart />;
